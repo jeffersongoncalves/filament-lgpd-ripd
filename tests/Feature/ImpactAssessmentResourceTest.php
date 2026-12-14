@@ -61,7 +61,7 @@ it('approves with the approver name', function () {
 
     Livewire::test(EditImpactAssessment::class, ['record' => $ripd->getKey()])
         ->callAction('approve', ['approved_by' => 'Ana Souza (DPO)'])
-        ->assertHasNoActionErrors();
+        ->assertHasNoFormErrors();
 
     expect($ripd->fresh())
         ->status->toBe(AssessmentStatus::Approved)
